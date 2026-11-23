@@ -334,7 +334,8 @@ def norm(v: str) -> str:
 
 
 def atom_spans(v: str) -> list[tuple[str, int, int]]:
-    """Top-level space/comma separated atoms with their spans (commas are
+    """
+    Top-level space/comma separated atoms with their spans (commas are
     atoms of their own)."""
     out, depth, start = [], 0, None
     for i, ch in enumerate(v + " "):
@@ -387,7 +388,8 @@ def fmt(n: float) -> str:
 
 
 class Tokens:
-    """The token map (prelude variables and literal colours, as the
+    """
+    The token map (prelude variables and literal colours, as the
     partials spell them) plus the value mapping for Sass-resolved values."""
 
     def __init__(self, data: dict):
@@ -451,7 +453,8 @@ class Tokens:
 
     # Prelude variables -----------------------------------------------------
     def mapped(self, atom: str) -> str | None:
-        """Token for an atom whose variables are all in the token map."""
+        """
+    Token for an atom whose variables are all in the token map."""
         a = NAMESPACE.sub("", atom)
         if a in self.atoms:
             return self.atoms[a]
@@ -807,7 +810,8 @@ for _n in ("timeline-milestone", "timeline-end", "timeline-stat",
 
 
 def apply_site_decision(name: str, src: str, body: str) -> str | None:
-    """The block body after its decision; None when the block is dropped."""
+    """
+    The block body after its decision; None when the block is dropped."""
     for (key, prefix), decision in SITE_DECISIONS.items():
         if key != name or not src.startswith(prefix):
             continue
@@ -1129,7 +1133,8 @@ UNASSIGNED_HEADER = """\
 
 
 def strip_parity_comments(body: str) -> str:
-    """The partials keep the generator's notes without the `[parity] ` tag."""
+    """
+    The partials keep the generator's notes without the `[parity] ` tag."""
     return re.sub(r"(//|/\*) \[parity\] ", r"\1 ", body)
 
 
@@ -1232,7 +1237,8 @@ def harvest_all(work: Path) -> list[Block]:
 
 
 def harvest_partials(work: Path, sites_root: Path, as_of: str) -> tuple[list[Block], list[str]]:
-    """The blocks the partials hold, each from the file its marker names.
+    """
+    The blocks the partials hold, each from the file its marker names.
 
     The shim was regenerated after 3deef213 from working trees, so a few
     blocks were not committed yet at `as_of`. For a file that lacks one of
