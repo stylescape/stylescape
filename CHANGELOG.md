@@ -10,6 +10,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.7] - 2026-12-09
+
 ### Added
 
 - `ss-c-figure--checker` and `ss-c-gallery__item--checker`: a transparency
