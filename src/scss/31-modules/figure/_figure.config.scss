@@ -6,6 +6,10 @@
 // `figure_1x1`, `figure_3x2`, `figure_4x3`, `figure_3x4`, `figure_2x3`,
 // `figure_16x9` set as `--1x1`, `--3x2`, `--4x3`, `--3x4`, `--2x3`, `--16x9`.
 //
+// The checker keys draw the transparency ground of `--checker` (and of
+// `ss-c-gallery__item--checker`): squares of a faint foreground mix on the
+// surface, so the board follows light and dark with the theme's tokens.
+//
 // =============================================================================
 
 @use "../../01-core/external" as *;
@@ -19,4 +23,11 @@ $figure-config: (
     "caption-font-style": italic,
     "radius-rounded": var(--ss-radius-lg),
     "caption-font-size": var(--ss-font-size-sm),
+    "checker-size": q(16),
+    "checker-ground": var(--ss-color-surface),
+    "checker-square": color-mix(
+            in srgb,
+            var(--ss-color-foreground) 10%,
+            var(--ss-color-surface)
+        ),
 ) !default;

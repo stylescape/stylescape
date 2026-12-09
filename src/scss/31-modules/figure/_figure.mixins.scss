@@ -40,6 +40,32 @@
     overflow: hidden;
 }
 
+/// A transparency checkerboard behind any element: a cutout's clear pixels
+/// show the board instead of the page. One tile of `checker-size` holds four
+/// squares.
+@mixin ss-checker-ground {
+    $size: map.get(config.$figure-config, "checker-size");
+    $square: map.get(config.$figure-config, "checker-square");
+
+    background-color: map.get(config.$figure-config, "checker-ground");
+    background-image: conic-gradient(
+        $square 25%,
+        transparent 0 50%,
+        $square 0 75%,
+        transparent 0
+    );
+    background-size: $size $size;
+}
+
+/// The board goes on the image, not the figure, so the caption keeps the
+/// page's ground.
+@mixin ss-figure-checker {
+    > img,
+    > picture > img {
+        @include ss-checker-ground;
+    }
+}
+
 @mixin ss-figure-ratio($w, $h) {
     aspect-ratio: #{$w} / #{$h};
 }

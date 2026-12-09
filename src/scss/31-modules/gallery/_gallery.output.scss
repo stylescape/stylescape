@@ -4,6 +4,7 @@
 
 @use "../../01-core/prefix" as *;
 @use "./gallery.mixins" as *;
+@use "../figure/figure.mixins" as figure;
 
 @layer ss.components {
     .#{$ss-prefix-module}-gallery {
@@ -14,6 +15,12 @@
         }
         &--bordered &__image {
             @include ss-gallery-border;
+        }
+
+        // The board goes on the item's image, so its caption keeps its own
+        // ground.
+        &__item--checker img {
+            @include figure.ss-checker-ground;
         }
     }
 }

@@ -203,6 +203,20 @@ describe("stylescape SCSS core", () => {
         expect(result.css).toMatch(/height:\s*32px/);
     });
 
+    it("figure and gallery item draw a theme-aware transparency checkerboard", () => {
+        for (const selector of [
+            ".ss-c-figure--checker > img",
+            ".ss-c-gallery__item--checker img",
+        ]) {
+            const body = rule(selector);
+            expect(body).toContain("conic-gradient(");
+            expect(body).toContain("var(--ss-color-surface)");
+            expect(body).toContain("var(--ss-color-foreground)");
+            expect(body).not.toMatch(/#[0-9a-f]{3,6}\b/i);
+        }
+        expect(has(".ss-c-figure--checker > figcaption")).toBe(false);
+    });
+
     it("$scapepress-parity is still accepted, as a no-op", () => {
         const result = sass.compileString(
             '@use "index" with ($scapepress-parity: false);\n',

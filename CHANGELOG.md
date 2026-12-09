@@ -10,6 +10,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- `ss-c-figure--checker` and `ss-c-gallery__item--checker`: a transparency
+  checkerboard behind the image (`> img`, `> picture > img`; any `img` in the
+  gallery item), so the clear pixels of a cutout show the board, not the
+  page. The squares are a 10% `--ss-color-foreground` mix on
+  `--ss-color-surface`, so the board follows light and dark; the caption
+  keeps its own ground. The `ss-checker-ground` mixin and the `checker-size`,
+  `checker-ground` and `checker-square` keys of `$figure-config` tune it.
+
 ## [0.5.6] - 2026-11-14
 
 ### Fixed
