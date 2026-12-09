@@ -23,3 +23,19 @@ Completed items are moved to `CHANGELOG.md`.
 ## Open after sweep (2026-10-24)
 
 - [ ] `stylelint` cannot run: `@stylescape/ssx/stylelint` is not installed.
+
+## Asked for by stylescape-pixi (2026-12-08)
+
+Patterns the Pixi Systems apps need that core has no class for, and core bugs
+stylescape-pixi works around (its `doc/migration-0.6.md` §10 and `TODO.md`).
+The checkerboard from this list shipped in 0.5.7 (`ss-c-figure--checker`).
+
+- [ ] `ss-c-nav__list` has no `display` of its own: the `--vertical` rule (`src/scss/31-modules/nav/_nav.output.scss`) sets `flex-direction` on a block, so the documented `<nav class="ss-c-nav ss-c-nav--vertical"><ul class="ss-c-nav__list">` runs its items on in a line. stylescape-pixi gives the list `display: flex` (`src/scss/look/_navigation.scss`)
+- [ ] `ss-c-alert__message` has no rule, but the alert example uses it (`src/jinja/31-modules/alert.html.jinja`): use `ss-c-alert__body` there, or style it
+- [ ] `a > code`, `a > kbd` and `a > samp` take the fixed `tokens.$character_code_text_color` (#333) with no dark-mode value (`src/scss/24-appearance/_relocated-surfaces.scss`), so a link round `<code>` is unreadable in dark; bibi-server puts the link inside the code instead
+- [ ] A line-diff variant of `ss-c-code-block` (`ss-c-code-block--diff` with `__line--add`, `--del`, `--hunk`; `ss-c-diff` is an image comparison) for dada-persona. Written on the local branch `task/ui` (efb2afe2, in the `stylescape-wt-ui` worktree), not pushed: it waits for the owner's decision to land it, and its session has ended
+- [ ] `ss-c-viewport__layer` with anchors (`--top`, `--bottom-center`, …): `ss-c-overlay-panel` placement without the panel surface (gigi-app's stage)
+- [ ] An image variant of `ss-c-choice` or `ss-c-segmented` (`--media`), to pick one image from a grid (dada-facelace)
+- [ ] A selected row on `ss-c-table` (`tr[aria-current]`); `ss-c-table-highlight` exists only in `_table.sites.scss`
+- [ ] `ss-c-meter`, theming `<meter>` (dada-wake)
+- [ ] A responsive display utility (shown from `md` up), for dada-server's project switcher label
