@@ -185,6 +185,42 @@ describe("stylescape SCSS", () => {
         }
         expect(rule(".ss-c-footer-legal a")).toMatch(/color:\s*inherit/);
     });
+
+    it("code block has a line-diff variant, apart from the image ss-c-diff", () => {
+        const diff = rule(".ss-c-code-block--diff");
+        // A grid: no doubled lines from the markup's newlines, and lines as
+        // wide as the longest, so their fills scroll with them.
+        expect(diff).toMatch(/display:\s*grid/);
+        expect(diff).toMatch(
+            /grid-template-columns:\s*minmax\(100%,\s*max-content\)/,
+        );
+        expect(diff).toMatch(/padding-inline:\s*0/);
+        expect(rule(".ss-c-code-block--diff > code")).toMatch(
+            /display:\s*grid/,
+        );
+        // The lines take over the block's inline padding, a property.
+        expect(rule(".ss-c-code-block")).toMatch(
+            /--ss-code-block-inset:\s*var\(--ss-space-4\)/,
+        );
+        expect(rule(".ss-c-code-block__line")).toMatch(
+            /padding-inline:\s*var\(--ss-code-block-inset\)/,
+        );
+        // Translucent status fills, so they read on a dark or a light block.
+        expect(rule(".ss-c-code-block__line--add")).toMatch(
+            /background:\s*color-mix\(in srgb, var\(--ss-color-success\) 18%, transparent\)/,
+        );
+        expect(rule(".ss-c-code-block__line--del")).toMatch(
+            /background:\s*color-mix\(in srgb, var\(--ss-color-error\) 18%, transparent\)/,
+        );
+        expect(rule(".ss-c-code-block__line--hunk")).toMatch(/background:/);
+        expect(rule(".ss-c-code-block__line--head")).toMatch(
+            /font-weight:\s*600/,
+        );
+        // The image comparison keeps its own name and shape.
+        expect(rule(".ss-c-diff")).toMatch(
+            /grid-template-columns:\s*auto 1fr/,
+        );
+    });
 });
 
 describe("stylescape SCSS core", () => {

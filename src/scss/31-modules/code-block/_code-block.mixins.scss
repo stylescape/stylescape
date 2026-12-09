@@ -9,7 +9,10 @@
 /// reset already colours `pre` with `--ss-color-code-foreground`, which is
 /// light-on-dark, so a light surface here would render illegibly.
 @mixin ss-code-block {
-    padding: map.get(config.$ss-code-block-config, padding);
+    // The inline padding is a property: a diff's lines take it over.
+    --ss-code-block-inset: #{map.get(config.$ss-code-block-config, padding)};
+    padding: map.get(config.$ss-code-block-config, padding)
+        var(--ss-code-block-inset);
 
     background-color: var(--ss-color-code-background);
     color: var(--ss-color-code-foreground);
@@ -23,4 +26,42 @@
 
     white-space: pre;
     overflow-x: auto;
+}
+
+/// Line-diff variant: one child per line (`__line`), the text as in a unified
+/// diff, so the `+`, `-` or space in front carries the change without colour.
+///
+/// A grid, for two reasons: it drops the white space between the line
+/// elements (a template's newlines would otherwise double every line under
+/// `white-space: pre`), and its one track runs as wide as the longest line,
+/// so a filled line stays filled when the block scrolls sideways. The lines
+/// take over the block's inline padding, so their fills reach its edges.
+/// The `code` a `pre` wraps its lines in is the same grid.
+@mixin ss-code-block-diff {
+    display: grid;
+    grid-template-columns: minmax(100%, max-content);
+    align-content: start;
+    padding-inline: 0;
+
+    > code {
+        display: grid;
+        grid-template-columns: minmax(100%, max-content);
+    }
+}
+
+/// One line of a diff. Its inline padding is the block's
+/// (`--ss-code-block-inset`), so its text sits where a plain block's does; a
+/// theme that pads the block differently sets that property.
+@mixin ss-code-block-line {
+    padding-inline: var(--ss-code-block-inset);
+    white-space: pre;
+}
+
+/// A line's tone (`add`, `del`, `hunk`, `head`) from the config's `diff` map.
+@mixin ss-code-block-line-tone($tone) {
+    @each $property,
+        $value in map.get(config.$ss-code-block-config, diff, $tone)
+    {
+        #{$property}: $value;
+    }
 }

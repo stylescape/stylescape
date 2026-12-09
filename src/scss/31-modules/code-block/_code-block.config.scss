@@ -1,10 +1,41 @@
 @use "sass:map";
 @use "../../01-core/external" as *;
 
+// `diff`: the line variant (`--diff`). The fills are the status colours
+// let through at a fraction and the quiet lines the block's own ink thinned,
+// so they read on core's dark code surface and on a theme's light one alike.
 $ss-code-block-config: (
     padding: var(--ss-space-4),
     radius: var(--ss-radius-none),
     rule-width: q(2),
     font-size: var(--ss-font-size-sm),
     line-height: var(--ss-leading-loose),
+    diff: (
+        add: (
+            background: color-mix(
+                    in srgb,
+                    var(--ss-color-success) 18%,
+                    transparent
+                ),
+        ),
+        del: (
+            background: color-mix(
+                    in srgb,
+                    var(--ss-color-error) 18%,
+                    transparent
+                ),
+        ),
+        hunk: (
+            background: color-mix(
+                    in srgb,
+                    var(--ss-color-info) 12%,
+                    transparent
+                ),
+            color: color-mix(in srgb, currentColor 70%, transparent),
+        ),
+        head: (
+            color: color-mix(in srgb, currentColor 70%, transparent),
+            font-weight: 600,
+        ),
+    ),
 ) !default;

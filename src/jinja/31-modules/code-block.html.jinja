@@ -26,5 +26,30 @@
         {% endset %} {% set language="HTML" %}
         {%- include "includes/preview/ss-c-preview_code.html.jinja" %}
     </section>
+
+    {% set section_title = "Line diff" %}
+    <section class="ss-c-demo__subsection" data-label="{{ section_title }}" data-level="2">
+        <h2>{{ section_title }}</h2>
+        <p>
+            <code>ss-c-code-block--diff</code>: one
+            <code>ss-c-code-block__line</code> per line of a unified diff,
+            <code>--add</code>, <code>--del</code>, <code>--hunk</code> or
+            <code>--head</code> by its kind, none for context. The line keeps
+            its <code>+</code>, <code>-</code> or space, so the change reads
+            without colour. For an image comparison, see <code>ss-c-diff</code>.
+        </p>
+        {% set code_snippet %}
+        <pre class="ss-c-code-block ss-c-code-block--diff"><code>
+            <span class="ss-c-code-block__line ss-c-code-block__line--head">--- a/theme.scss</span>
+            <span class="ss-c-code-block__line ss-c-code-block__line--head">+++ b/theme.scss</span>
+            <span class="ss-c-code-block__line ss-c-code-block__line--hunk">@@ -1,3 +1,3 @@</span>
+            <span class="ss-c-code-block__line"> .example {</span>
+            <span class="ss-c-code-block__line ss-c-code-block__line--del">-    color: red;</span>
+            <span class="ss-c-code-block__line ss-c-code-block__line--add">+    color: var(--ss-color-error);</span>
+            <span class="ss-c-code-block__line"> }</span>
+        </code></pre>
+        {% endset %} {% set language="HTML" %}
+        {%- include "includes/preview/ss-c-preview_code.html.jinja" %}
+    </section>
 </section>
 {%- endblock %}
