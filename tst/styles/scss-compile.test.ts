@@ -253,6 +253,14 @@ describe("stylescape SCSS core", () => {
         expect(has(".ss-c-figure--checker > figcaption")).toBe(false);
     });
 
+    it("the auto grid's minimum column comes in sm and md", () => {
+        expect(rule(".ss-l-grid-auto")).toContain(
+            "var(--ss-l-grid-min, 15.625rem)",
+        );
+        expect(rule(".ss-l-grid-min-sm")).toContain("--ss-l-grid-min: 9rem");
+        expect(rule(".ss-l-grid-min-md")).toContain("--ss-l-grid-min: 12rem");
+    });
+
     it("$scapepress-parity is still accepted, as a no-op", () => {
         const result = sass.compileString(
             '@use "index" with ($scapepress-parity: false);\n',

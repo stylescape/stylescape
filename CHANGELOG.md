@@ -12,6 +12,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- `ss-l-grid-min-sm` (9rem) and `ss-l-grid-min-md` (12rem), next to
+  `ss-l-grid ss-l-grid-auto`: they set the `--ss-l-grid-min` the auto grid
+  already reads (default 15.625rem), as the gap variants set
+  `--ss-l-grid-gap`, so a narrower grid needs no inline style (dada-persona's
+  trait grid, dada-voice's lexicon options).
 - **A line diff on the code block**: `ss-c-code-block--diff` with one
   `ss-c-code-block__line` per line of a unified diff, toned `--add`,
   `--del`, `--hunk` or `--head` (no modifier for context). The block is a
