@@ -10,6 +10,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.8] - 2026-12-13
+
 ### Added
 
 - `ss-l-grid-min-sm` (9rem) and `ss-l-grid-min-md` (12rem), next to
